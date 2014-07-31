@@ -11,14 +11,14 @@ d. done. Just include "AD5933.h" <br/>
 
 3. Library Function Instruction
 
-a. setCtrMode()
+a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
 
 bool AD5933_Class::setCtrMode(byte modetoSet)
 bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
 
-byte modetoSet - To set the mode to operate AD5933. You can choose one of those below to type in.
+**byte modetoSet** - To set the mode to operate AD5933. You can choose one of those below to type in.
 
 | Flags           | Function|
 |-----------------|---------|
@@ -31,7 +31,7 @@ byte modetoSet - To set the mode to operate AD5933. You can choose one of those 
 |TEMP_MEASURE     | Measure Temperature (whether the power is on or not) |
 For detailed instruction, please refer to the datasheet.
 
-int ctrReg (optional) - To minimize I2C transmission workload, programmer can input the current status of control register (0x80). The control register value with up-to-date status must be allowed!
+**int ctrReg** (optional) - To minimize I2C transmission workload, programmer can input the current status of control register (0x80). The control register value with up-to-date status must be allowed!
 
 A. Acknowledge
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
