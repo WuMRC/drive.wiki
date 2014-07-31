@@ -11,6 +11,20 @@ d. done. Just `#include "AD5933.h"` <br/>
 
 3. Library Function Instruction
 
+a. **getTemperature()** <br/>
+This function just returns temperature measurement. It should be done before a frequency sweep. The return type is double.
+
+Declaration
+```C++
+double AD5933_Class::getTemperature()
+```
+
+Usage Example
+```C++
+AD5933.getTemperature();
+varTemp = AD5933.getTemperature();
+```
+
 a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
