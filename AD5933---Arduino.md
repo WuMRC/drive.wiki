@@ -18,6 +18,10 @@ Programmers can use first form mostly, but you can use second form if you want t
 bool AD5933_Class::setCtrMode(byte modetoSet) <br/>
 bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
 
+Use Example
+```AD5933.setCtrMode(INIT_START_FREQ);
+AD5933.setCtrMode(TEMP_MEASURE, controlReg);  ````
+
 **byte modetoSet** - To set the mode to operate AD5933. You can choose one of those below to type in.
 
 | Flags           | Function|
