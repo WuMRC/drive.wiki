@@ -25,6 +25,21 @@ AD5933.getTemperature();
 varTemp = AD5933.getTemperature();
 ```
 
+b. getMagOnce() <br/>
+The function to get the magnitude of impedance once. This function does not control the chip, so users should control the chip manually to use this function. (See Datasheet to learn how to control the chip by writing control register and using setCtrMode function.) Using other functions is recommended to perform frequency sweep or to get Gain Factor(getGainFactor).
+
+Declaration
+```C++
+double AD5933_Class::getMagOnce()
+```
+
+Usage Example
+```C++
+AD5933.getMagOnce();
+varTemp = AD5933.getMagOnce();
+```
+
+
 a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
