@@ -11,7 +11,7 @@ d. done. Just `#include "AD5933.h"` <br/>
 
 3. Library Function Instruction
 
-a. **getTemperature()** <br/>
+*a. **getTemperature()** <br/>
 This function just returns temperature measurement. It should be done before a frequency sweep. The return type is double.
 
 Declaration
