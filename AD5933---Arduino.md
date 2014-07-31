@@ -5,7 +5,7 @@ TODO: Il Taek, please write the instructions for use. (ACK by itkwon)
 a. Copy /drive/AD5933_Lib/AD5933_Custom Folder into .../Arduino/libraries/ (Only AD5933_Custom) <br/>
 b. Click Menu - Sketch - Import Libraries - Add Library... <br/>
 c. Choice the folder ".../AD5933_Custom". <br/>
-d. done. Just include "AD5933.h" <br/>
+d. done. Just `#include "AD5933.h"` <br/>
 
 2. Quick Instruction
 
@@ -15,8 +15,10 @@ a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
 
+```C++
 bool AD5933_Class::setCtrMode(byte modetoSet) <br/>
 bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
+```
 
 Use Example
 ```C++
