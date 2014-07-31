@@ -25,7 +25,7 @@ AD5933.getTemperature();
 varTemp = AD5933.getTemperature();
 ```
 
-b. getMagOnce() <br/>
+b. **getMagOnce()** <br/>
 The function to get the magnitude of impedance once. This function does not control the chip, so users should control the chip manually to use this function. (See Datasheet to learn how to control the chip by writing control register and using setCtrMode function.) Using other functions is recommended to perform frequency sweep or to get Gain Factor(getGainFactor).
 
 Declaration
