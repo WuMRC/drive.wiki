@@ -15,7 +15,7 @@ a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
 
-bool AD5933_Class::setCtrMode(byte modetoSet)
+bool AD5933_Class::setCtrMode(byte modetoSet) <br/>
 bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
 
 **byte modetoSet** - To set the mode to operate AD5933. You can choose one of those below to type in.
