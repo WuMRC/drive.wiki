@@ -7,6 +7,32 @@ b. Click Menu - Sketch - Import Libraries - Add Library... <br/>
 c. Choice the folder ".../AD5933_Custom". <br/>
 d. done. Just include "AD5933.h" <br/>
 
+2. Quick Instruction
+
+3. Library Function Instruction
+
+a. setCtrMode()
+It has two forms of input. 
+Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
+
+bool AD5933_Class::setCtrMode(byte modetoSet)
+bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
+
+byte modetoSet - To set the mode to operate AD5933. You can choose one of those below to type in.
+
+| Flags           | Function|
+|-----------------|---------|
+|INIT_START_FREQ  | Initialize with Start Frequency |
+|START_FREQ_SWEEP | Start Frequency Sweep |
+|INCR_FREQ        | Increment Frequency to measure |
+|REPEAT_FREQ      | Repeat measurement in same frequency |
+|POWER_DOWN       | into Power-Down Mode |
+|STAND_BY         | into Stand-By Mode |
+|TEMP_MEASURE     | Measure Temperature (whether the power is on or not) |
+For detailed instruction, please refer to the datasheet.
+
+int ctrReg (optional) - To minimize I2C transmission workload, programmer can input the current status of control register (0x80). The control register value with up-to-date status must be allowed!
+
 A. Acknowledge
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
 - I referred and inspired by the Github code above.
