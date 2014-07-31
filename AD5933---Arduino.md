@@ -38,8 +38,24 @@ Usage Example
 AD5933.getMagOnce();
 varTemp = AD5933.getMagOnce();
 ```
-
 <br/>
+c. **setStartFreq(long)** <br/>
+This function can set the start frequency of frequency sweep. The scale of the frequency is Hz. Internally, the frequency is converted into hexadecimal number with different scale. Thus, actual start frequency is different from the frequency specified. This function should be recalled if the internal/external clock rate is changed.
+
+Declaration
+```C++
+bool AD5933_Class::setStartFreq(long startFreq)
+```
+
+**long startFreq** - This input takes start frequency for frequency sweep in long integer type.
+
+Usage Example
+```C++
+AD5933.setStartFreq(50000);
+varTemp = AD5933.setStartFreq(10000000);
+```
+<br/>
+
 a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
