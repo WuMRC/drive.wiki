@@ -71,7 +71,7 @@ AD5933.setIncrement(500);
 varFlag = AD5933.setIncrement(10000);
 ```
 <br/>
-e. **setIncrementinHex** <br/>
+e. **setIncrementinHex()** <br/>
 Function to set the hexadecimal value of increment frequency. One in hexadecimal magnitude corresponds unique amount of frequency calculated with the clock frequency of AD5933. This function should be recalled if the internal/external clock rate is changed.
 
 Declaration
