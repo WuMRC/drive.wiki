@@ -55,11 +55,31 @@ AD5933.setStartFreq(50000);
 varTemp = AD5933.setStartFreq(10000000);
 ```
 <br/>
+d. **setIncrement()** <br/>
+Function to set the value of increment frequency. Internally, the frequency is converted into hexadecimal number with different scale. Thus, actual increment frequency is different from the frequency specified. This function should be recalled if the internal/external clock rate is changed.
+Declaration
+```C++
+bool AD5933_Class::setIncrement(long increment)
+```
+
+**long increment** - This input takes increment frequency for frequency sweep in long integer type. The scale is Hz.
+
+Usage Example
+```C++
+AD5933.setIncrement(500);
+varFlag = AD5933.setIncrement(10000);
+```
+<br/>
+e. **setIncrementinHex** <br/>
+Function to set the hexadecimal value of increment frequency. One in hexadecimal magnitude corresponds unique amount of frequency calculated with the clock frequency of AD5933. This function should be recalled if the internal/external clock rate is changed.
+
+
 
 a. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
 
+Declaration
 ```C++
 bool AD5933_Class::setCtrMode(byte modetoSet)
 bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
