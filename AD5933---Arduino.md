@@ -135,7 +135,7 @@ AD5933.resetAD5933();
 boolean varBool = AD5933.resetAD5933();
 ```
 <br/>
-  i. ** setExtClock(bool)**
+  i. ** setExtClock(bool)** <br/>
 The function to enable/disable external clock. 
 
 Declaration
@@ -152,11 +152,45 @@ bool AD5933_Class::setExtClock(bool swt)
 Usage Example
 ```C++
 AD5933.setExtClock(true);
-boolean varBool = setExtClock(false).
+boolean varBool = setExtClock(false);
 ```
 <br/>
+  j. **setVolPGA(byte, byte)** <br/>
+Function to set sweeping voltage and PGA Gain.
 
-a. **setCtrMode()** <br/>
+Declaration
+```C++
+bool AD5933_Class::setVolPGA(byte voltageNum, byte pgaGain)
+```
+**byte voltageNum** - Takes numbers uniquely assigned to each voltage.
+
+|Value|Voltage Amplitude|
+|-----|---------------------------|
+|**1**| 2.0 Vpp |
+|**2**| 200 mVpp |
+|**3**| 400 mVpp |
+|**4**| 1.0 mVpp |
+<br/> **Note1:** They are typical values with 3.3V power supply. See Figure 4-10 in datasheet. 
+<br/> **Note2:** Vpp means 'Volt Peak to Peak'.
+<br/> **Note3:** It print out error and return false if other number is on the input.
+<br/>
+
+**byte pgaGain** - Takes PGA Gain multiplier. <br/>
+
+|Value|Multiplier|
+|-----|---------------------------|
+|**1**| x1 |
+|**5**| x5 |
+
+<br/> **Note3:** It print out error and return false if other number is on the input.
+
+Usage Example
+```C++
+AD5933.setVolPGA(1,5);
+boolean varBool = setVolPGA(4,1);
+```
+<br/>
+  k. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
 
@@ -164,12 +198,6 @@ Declaration
 ```C++
 bool AD5933_Class::setCtrMode(byte modetoSet)
 bool AD5933_Class::setCtrMode(byte modetoSet, int ctrReg)
-```
-
-Use Example
-```C++
-AD5933.setCtrMode(INIT_START_FREQ);
-AD5933.setCtrMode(TEMP_MEASURE, controlReg);  
 ```
 
 **byte modetoSet** - To set the mode to operate AD5933. You can choose one of those below to type in.
@@ -186,6 +214,16 @@ AD5933.setCtrMode(TEMP_MEASURE, controlReg);
 For detailed instruction, please refer to the datasheet.
 
 **int ctrReg** (optional) - To minimize I2C transmission workload, programmer can input the current status of control register (0x80). The control register value with up-to-date status must be allowed!
+<br/>
+
+Use Example
+```C++
+AD5933.setCtrMode(INIT_START_FREQ);
+AD5933.setCtrMode(TEMP_MEASURE, controlReg);  
+```
+<br/>
+  l. **getGainFactor(double)** <br/>
+Function to get Gain Factor.
 
 A. Acknowledge
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
