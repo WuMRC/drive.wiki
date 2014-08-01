@@ -112,12 +112,49 @@ Declaration
 ```C++
 bool AD5933_Class::setSettlingCycles(int cycles, byte mult)
 ```
+**int cycles** - Takes number of cycles to settle. <br/>
+**byte mult** - Takes the value of multiplier. <br/>
 
 Usage Example
 ```C++
 AD5933.setSettlingCycles(100,1);
 boolean varBool = AD5933.setSettlingCycles(200,4);
 ```
+<br/>
+  h. **resetAD5933()** <br/>
+Function to reset AD5933 chip.
+
+Declaration
+```C++
+bool AD5933_Class::resetAD5933()
+```
+
+Usage Example
+```C++
+AD5933.resetAD5933();
+boolean varBool = AD5933.resetAD5933();
+```
+<br/>
+  i. ** setExtClock(bool)**
+The function to enable/disable external clock. 
+
+Declaration
+```C++
+bool AD5933_Class::setExtClock(bool swt)
+```
+**bool swt** - Boolean type variable to set enable/disable external or internal clock of AD5933. <br/>
+
+|Value|Description|
+|-----|---------------------------|
+|**true**| Set to use external clock. |
+|**false**| Set yo use internal clock. (16.776Mhz)|
+
+Usage Example
+```C++
+AD5933.setExtClock(true);
+boolean varBool = setExtClock(false).
+```
+<br/>
 
 a. **setCtrMode()** <br/>
 It has two forms of input. 
