@@ -222,8 +222,32 @@ AD5933.setCtrMode(INIT_START_FREQ);
 AD5933.setCtrMode(TEMP_MEASURE, controlReg);  
 ```
 <br/>
-  l. **getGainFactor(double)** <br/>
-Function to get Gain Factor.
+  l. **getGainFactor()** <br/>
+Function to get Gain Factor by measuring the magnitude once. It has two forms of inputs. <br/>
+**Note:** The gain factor in this library is a inverse value (reciprocal value)
+
+Declaration
+```C++
+double AD5933_Class::getGainFactor(double cResistance)
+double AD5933_Class::getGainFactor(double cResistance, int avgNum)
+```
+**double cResistance** - Takes the calibration resistance. There is a special equation to calculate optimal amount of calibration resistance in AN-1252 from Analog Inc. <br/>
+**int avgNum** (optional) - Takes the number for averaging. The function averages measurement of specified times from this variable.
+
+Usage Example
+```C++
+gainFactor1 = AD5933.getGainFactor(2000,4);
+gainFactor2 = AD5933.getGainFactor(4700);
+```
+<br/>
+  m. **performFreqSweep(double, double *)** <br/>
+
+Declaration
+```C++
+bool AD5933_Class::performFreqSweep(double gainFactor, double *arrSave)
+```
+
+
 
 A. Acknowledge
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
