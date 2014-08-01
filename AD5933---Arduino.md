@@ -1,17 +1,19 @@
 TODO: Il Taek, please write the instructions for use. (ACK by itkwon)
 
-1. How to install the library
+1. How to install the library <br/>
 
-a. Copy /drive/AD5933_Lib/AD5933_Custom Folder into .../Arduino/libraries/ (Only AD5933_Custom) <br/>
-b. Click Menu - Sketch - Import Libraries - Add Library... <br/>
-c. Choice the folder ".../AD5933_Custom". <br/>
-d. done. Just `#include "AD5933.h"` <br/>
+  a. Copy /drive/AD5933_Lib/AD5933_Custom Folder into .../Arduino/libraries/ (Only AD5933_Custom) <br/>
+  b. Click Menu - Sketch - Import Libraries - Add Library... <br/>
+  c. Choice the folder ".../AD5933_Custom". <br/>
+  d. Done. Just `#include "AD5933.h"` <br/>
 
 2. Quick Instruction
 
 3. Library Function Instruction
 
-a. **getTemperature()** <br/>
+##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.**
+
+  a. **getTemperature()** <br/>
 This function just returns temperature measurement. It should be done before a frequency sweep. The return type is double.
 
 Declaration
@@ -25,7 +27,7 @@ AD5933.getTemperature();
 varTemp = AD5933.getTemperature();
 ```
 <br/>
-b. **getMagOnce()** <br/>
+  b. **getMagOnce()** <br/>
 The function to get the magnitude of impedance once. This function does not control the chip, so users should control the chip manually to use this function. (See Datasheet to learn how to control the chip by writing control register and using setCtrMode function.) Using other functions is recommended to perform frequency sweep or to get Gain Factor(getGainFactor).
 
 Declaration
@@ -39,7 +41,7 @@ AD5933.getMagOnce();
 varTemp = AD5933.getMagOnce();
 ```
 <br/>
-c. **setStartFreq(long)** <br/>
+  c. **setStartFreq(long)** <br/>
 This function can set the start frequency of frequency sweep. The scale of the frequency is Hz. Internally, the frequency is converted into hexadecimal number with different scale. Thus, actual start frequency is different from the frequency specified. This function should be recalled if the internal/external clock rate is changed.
 
 Declaration
@@ -55,7 +57,7 @@ AD5933.setStartFreq(50000);
 varTemp = AD5933.setStartFreq(10000000);
 ```
 <br/>
-d. **setIncrement()** <br/>
+  d. **setIncrement()** <br/>
 Function to set the value of increment frequency. Internally, the frequency is converted into hexadecimal number with different scale. Thus, actual increment frequency is different from the frequency specified. This function should be recalled if the internal/external clock rate is changed.
 
 Declaration
@@ -71,7 +73,7 @@ AD5933.setIncrement(500);
 varFlag = AD5933.setIncrement(10000);
 ```
 <br/>
-e. **setIncrementinHex()** <br/>
+  e. **setIncrementinHex()** <br/>
 Function to set the hexadecimal value of increment frequency. One in hexadecimal magnitude corresponds unique amount of frequency calculated with the clock frequency of AD5933. This function should be recalled if the internal/external clock rate is changed.
 
 Declaration
@@ -87,7 +89,35 @@ AD5933.setIncrementinHex(0x1a);
 varFlag = AD5933.setIncrementinHex(1);
 ```
 <br/>
+  f. **setNumofIncrement()** <br/>
+The function to set number of incrementing sweeping frequency. In other words, this function can set how many times the chip increment the frequency during the frequency sweep.
 
+Declaration
+```C++
+bool AD5933_Class::setNumofIncrement(int num)
+```
+
+**int num** - This input takes the number of increment.
+
+Usage Example
+```C++
+AD5933.setNumofIncrement(10);
+varFlag = AD5933.setNumofIncrement(2);
+```
+<br/>
+  g. **setSettlingCycles(int, byte)** <br/>
+Function to set settling cycles. User also choose the multiplier of settling cycles. Number of settling cycles multiplied by the multiplier determines the delay before the ADC(Analog-Digital Converter) operates. 
+
+Declaration
+```C++
+bool AD5933_Class::setSettlingCycles(int cycles, byte mult)
+```
+
+Usage Example
+```C++
+AD5933.setSettlingCycles(100,1);
+boolean varBool = AD5933.setSettlingCycles(200,4);
+```
 
 a. **setCtrMode()** <br/>
 It has two forms of input. 
