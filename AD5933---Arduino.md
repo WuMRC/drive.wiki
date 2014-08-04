@@ -193,7 +193,7 @@ boolean varBool = setVolPGA(4,1);
   k. **setCtrMode()** <br/>
 It has two forms of input. 
 Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register. <br/>
-**Caution!** Improper sequence of modifying control mode result in malfunction or bug.
+**Caution!** Improper sequence of modifying control mode result in malfunction or bug. Please read the datasheet carefully! (Fig 28, Page 22/40)
 
 Declaration
 ```C++
