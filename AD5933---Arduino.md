@@ -244,12 +244,14 @@ gainFactor2 = AD5933.getGainFactor(4700);
 ```
 <br/>
   m. **performFreqSweep(double, double *)** <br/>
+Function to perform frequency sweep.
 
 Declaration
 ```C++
 bool AD5933_Class::performFreqSweep(double gainFactor, double *arrSave)
 ```
-
+**double gainFactor** - Insert the variable returned from getGainFactor(). Putting arbitrary value defined by user is not recommended. <br/>
+**double *arrSave** - Put the name of double-typed array for saving impedance magnitudes. The size should match the number of increment value.
 
 
 A. Acknowledge
