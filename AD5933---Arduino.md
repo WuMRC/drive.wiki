@@ -135,7 +135,7 @@ AD5933.resetAD5933();
 boolean varBool = AD5933.resetAD5933();
 ```
 <br/>
-  i. ** setExtClock(bool)** <br/>
+  i. **setExtClock(bool)** <br/>
 The function to enable/disable external clock. 
 
 Declaration
