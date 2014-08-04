@@ -253,6 +253,15 @@ bool AD5933_Class::performFreqSweep(double gainFactor, double *arrSave)
 **double gainFactor** - Insert the variable returned from getGainFactor(). Putting arbitrary value defined by user is not recommended. <br/>
 **double *arrSave** - Put the name of double-typed array for saving impedance magnitudes. The size should match the number of increment value.
 
+Usage Example
+```C++
+...
+double gainFactor, saveImp[10];
+...
+AD5933.getGainFactor(gainFactor,saveImp);
+boolean flag1 = AD5933.getGainFactor(gainFactor,saveImp); 
+```
+<br/>
 
 A. Acknowledge
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
