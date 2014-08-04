@@ -226,7 +226,7 @@ AD5933.setCtrMode(TEMP_MEASURE, controlReg);
 <br/>
   l. **getGainFactor()** <br/>
 Function to get Gain Factor by measuring the magnitude once. It has two forms of inputs. <br/>
-**Note1:** The gain factor in this library is a inverse value (reciprocal value)
+**Note1:** The gain factor in this library is a inverse value (reciprocal value) <br/>
 **Note2:** This function internally set the status into "Standby" Mode after the execution. Modifying the mode to perform any measurement should be done in sequence as described in datasheet.(Refer Fig 28, Page 22/40)
 
 Declaration
