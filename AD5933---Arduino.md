@@ -192,7 +192,8 @@ boolean varBool = setVolPGA(4,1);
 <br/>
   k. **setCtrMode()** <br/>
 It has two forms of input. 
-Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register.
+Programmers can use first form mostly, but you can use second form if you want to reduce communication workload and have up-to-date register value of control register. <br/>
+**Caution!** Improper sequence of modifying control mode result in malfunction or bug.
 
 Declaration
 ```C++
@@ -224,7 +225,8 @@ AD5933.setCtrMode(TEMP_MEASURE, controlReg);
 <br/>
   l. **getGainFactor()** <br/>
 Function to get Gain Factor by measuring the magnitude once. It has two forms of inputs. <br/>
-**Note:** The gain factor in this library is a inverse value (reciprocal value)
+**Note1:** The gain factor in this library is a inverse value (reciprocal value)
+**Note2:** This function internally set the status into "Standby" Mode after the execution. Modifying the mode to perform any measurement should be done in sequence as described in datasheet.(Refer Fig 28, Page 22/40)
 
 Declaration
 ```C++
