@@ -263,6 +263,7 @@ Usage Example
 double gainFactor, saveImp[10];
 ...
 AD5933.getGainFactor(gainFactor,saveImp);
+AD5933.getGainFactor(gainFactor,saveImp,false);
 boolean flag1 = AD5933.getGainFactor(gainFactor,saveImp); 
 ```
 <br/>
