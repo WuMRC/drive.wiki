@@ -11,8 +11,10 @@ TODO: Il Taek, please write the instructions for use. (ACK by itkwon)
 
 3. Library Function Instruction
 
-##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.**
-
+<br/>
+##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.** <br/>
+##### **Note: Currently, Logging Feature is disabled, and DO NOT USE THIS. (due to the recent bugs)** <br/>
+<br/>
   a. **getTemperature()** <br/>
 This function just returns temperature measurement. It should be done before a frequency sweep. The return type is double.
 
@@ -233,9 +235,11 @@ Declaration
 ```C++
 double AD5933_Class::getGainFactor(double cResistance)
 double AD5933_Class::getGainFactor(double cResistance, int avgNum)
+double AD5933_Class::getGainFactor(double cResistance, int avgNum, bool retStandBy)
 ```
 **double cResistance** - Takes the calibration resistance. There is a special equation to calculate optimal amount of calibration resistance in AN-1252 from Analog Inc. <br/>
-**int avgNum** (optional) - Takes the number for averaging. The function averages measurement of specified times from this variable.
+**int avgNum** (optional) - Takes the number for averaging. The function averages measurement of specified times from this variable. Default value is 1. <br/>
+**bool retStandBy** (optional) - Takes the boolean value whether this function turn the mode into Stand_By and reset the AD5933 chip. <br/>
 
 Usage Example
 ```C++
