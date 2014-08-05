@@ -245,6 +245,7 @@ Usage Example
 ```C++
 gainFactor1 = AD5933.getGainFactor(2000,4);
 gainFactor2 = AD5933.getGainFactor(4700);
+gainFactor3 = AD5933.getGainFactor(4700,10,false);
 ```
 <br/>
   m. **performFreqSweep(double, double *)** <br/>
@@ -262,9 +263,8 @@ Usage Example
 ...
 double gainFactor, saveImp[10];
 ...
-AD5933.getGainFactor(gainFactor,saveImp);
-AD5933.getGainFactor(gainFactor,saveImp,false);
-boolean flag1 = AD5933.getGainFactor(gainFactor,saveImp); 
+AD5933.performFreqSweep(gainFactor,saveImp);
+boolean flag1 = AD5933.performFreqSweep(gainFactor,saveImp); 
 ```
 <br/>
 
