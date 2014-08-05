@@ -286,6 +286,7 @@ int regVal2 = getByte(0x8F);
 <br/>
   o. **setByte(int, int)** <br/>
 Function to set the value of register.<br/>
+**Note:** Please be careful to use this function. This function access the register directly. Improper register value results in bug or malfunction of the AD5933 chip. **Read the datasheet carefully to use this funtion.** <br/>
 
 Declaration
 ```C++
