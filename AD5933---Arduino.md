@@ -14,7 +14,9 @@ TODO: Il Taek, please write the instructions for use. (ACK by itkwon)
 <br/>
 ##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.** <br/>
 ##### **Note: Currently, Logging Feature is disabled, and DO NOT USE THIS. (due to the recent bugs)** <br/>
+##### **Note: Currently, Debugging is in progress to make some minor changes.** <br/>
 <br/>
+
   a. **getTemperature()** <br/>
 This function just returns temperature measurement. It should be done before a frequency sweep. The return type is double.
 
@@ -267,8 +269,39 @@ AD5933.performFreqSweep(gainFactor,saveImp);
 boolean flag1 = AD5933.performFreqSweep(gainFactor,saveImp); 
 ```
 <br/>
+  n. **getByte(int)** <br/>
+Function to get the value of register.<br/>
+
+Declaration
+```C++
+int AD5933_Class::getByte(int address)
+```
+**int address** - Takes the address of register to read. <br/>
+
+Usage Example
+```C++
+int regVal = getByte(0x80);
+int regVal2 = getByte(0x8F);
+```
+<br/>
+  o. **setByte(int, int)** <br/>
+Function to set the value of register.<br/>
+
+Declaration
+```C++
+bool AD5933_Class::setByte(int address, int value)
+```
+**int address** - Takes the address of register to read. <br/>
+**int value** - Takes the value to set. <br/>
+
+Usage Example
+```C++
+boolean val = setByte(0x80, ctrRegVal);
+boolean val2 = setByte(0x81, 0x00);
+```
+<br/>
 
 A. Acknowledge
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
 - I referred and inspired by the Github code above.
-- I understand and get some of the idea how the flow goes and applied into my code.
+- I understand and get some of the idea how the flow goes and applied into some functions in my code.
