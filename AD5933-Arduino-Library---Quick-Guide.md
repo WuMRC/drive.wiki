@@ -2,7 +2,7 @@
   1. Copy /drive/AD5933_Lib/AD5933_Custom Folder into .../Arduino/libraries/ (Only AD5933_Custom) <br/>
   2. Click Menu - Sketch - Import Libraries - Add Library... <br/>
   3. Choice the folder ".../AD5933_Custom". <br/>
-  4. Done. Just `#include "AD5933.h"` <br/>
+  4. Done. Just `#include "AD5933.h"` and `#include<Wire.h>` <br/>
 2. Quick Instruction <br/>
   1. at the setup() <br/>
     1. Add the initialization code "Wire.begin();" <br/>
