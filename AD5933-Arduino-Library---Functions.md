@@ -1,4 +1,3 @@
-<br/>
 ##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.** <br/>
 ##### **Note: Currently, Logging Feature is disabled, and DO NOT USE THIS. (due to the recent bugs)** <br/>
 ##### **Note: Currently, Debugging is in progress to make some minor changes.** <br/>
@@ -288,8 +287,3 @@ boolean val = setByte(0x80, ctrRegVal);
 boolean val2 = setByte(0x81, 0x00);
 ```
 <br/>
-
-A. Acknowledge
-- Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
-- I referred and inspired by the Github code above.
-- I understand and get some of the idea how the flow goes and applied into some functions in my code.
