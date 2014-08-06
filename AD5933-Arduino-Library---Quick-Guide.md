@@ -23,6 +23,8 @@ AD5933.setVolPGA(0,1);
 <br/>
       c. Obtain the gain factor with "AD5933.getGainFactor(4700);" <br/>
       d. Declare double type array, and Obtain measurement with "AD5933.performFreqSweep(double,double*);" <br/>
+
+
 A. Acknowledge <br/>
 - Reference: https://github.com/open-ephys/autoimpedance/tree/master/code/ardunio
 - I referred and inspired by the Github code above.
