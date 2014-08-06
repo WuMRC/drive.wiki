@@ -1,6 +1,5 @@
 ##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.** <br/>
 ##### **Note: Currently, Logging Feature is disabled, and DO NOT USE THIS. (due to the recent bugs)** <br/>
-##### **Note: Currently, Debugging is in progress to make some minor changes.** <br/>
 <br/>
 
   a. **getTemperature()** <br/>
