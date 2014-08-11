@@ -1,4 +1,4 @@
-**Z_logger** is an Arduino sketch designed to take repeated impedance measurements using the AD5933, a 1 MSPS 12-bit impedance converter network analyzer from Analog Devices. The sketch initializes communications with the AD5933, configures the AD5933 for measurements, calculates a gain factor using a calibration resistance, and then repeatedly acquires an impedance measurement which it reports back through the serial monitor along with a timestamp. The sketch also includes optional verbose output with extended data (temperature, etc.).
+**Z_Logger** is an Arduino sketch designed to take repeated impedance measurements using the AD5933, a 1 MSPS 12-bit impedance converter network analyzer from Analog Devices. The sketch initializes communications with the AD5933, configures the AD5933 for measurements, calculates a gain factor using a calibration resistance, and then repeatedly acquires an impedance measurement which it reports back through the serial monitor along with a timestamp. The sketch also includes optional verbose output with extended data (temperature, etc.).
 
 **Note:** This sketch requires that the `AD5933.h` library is installed locally into the Arduino IDE, per instructions posted in this repository).
 
@@ -9,7 +9,10 @@
 ---
 
 **Hardware Setup**  
-Z_Logger was written for use with an Arduino using the pinout of the ATMega328P (Duemilanove, Uno, etc.) and utilizes I2C communications as configured using the standard `<Wire.h>` library, which requires the use of pins A4 (SDA) and A5 (SCL). The AD5933 can be powered entirely utilizing either the 3.3V or 5V supply from the Arduino's onboard regulator. An example of a compatible circuit is shown below:
+Z_Logger was written for use with an Arduino using the pinout of the ATMega328P (Duemilanove, Uno, etc.) and utilizes I2C communications as configured using the standard `<Wire.h>` library, which requires the use of pins A4 (SDA) and A5 (SCL). The AD5933 can be powered entirely utilizing either the 3.3V or 5V supply from the Arduino's onboard regulator. An example of a compatible circuit is shown below.
+_Note:_ This circuit does not include the optional analog front end (AFE) which is required to measure impedance values below 1 kOhm.
+
+[Image]
 
 **Usage**  
 The configuration data sent to the AD5933 that it uses for all of its measurements are specified in the first section of the sketch. Each definition has a numerical value that may be specified by the user, denoted here as  a double pound sign `##`.  
