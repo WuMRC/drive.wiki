@@ -10,9 +10,10 @@
 
 **Hardware Setup**  
 Z_Logger was written for use with an Arduino using the pinout of the ATMega328P (Duemilanove, Uno, etc.) and utilizes I2C communications as configured using the standard `<Wire.h>` library, which requires the use of pins A4 (SDA) and A5 (SCL). The AD5933 can be powered entirely utilizing either the 3.3V or 5V supply from the Arduino's onboard regulator. An example of a compatible circuit is shown below.  
-_Note:_ This circuit does not include the optional analog front end (AFE) which is required to measure impedance values below 1 kOhm.
+_Note:_ This circuit does not include the optional analog front end (AFE) which is required to measure impedance values below 1 kOhm.  
+_Note:_ The two
 
-[Image]
+![](https://github.com/WuMRC/drive/blob/master/Z_Logger/AD5933_Breadboard_Circuit_Graphic.PNG)
 
 **Usage**  
 The configuration data sent to the AD5933 that it uses for all of its measurements are specified in the first section of the sketch. Each definition has a numerical value that may be specified by the user, denoted here as  a double pound sign `##`.  
@@ -48,4 +49,5 @@ Sets the number of impedance measurements to record in calculating the gain fact
 1. [Official AD5933 Product Documentation (Analog Devices)](http://www.analog.com/en/rfif-components/direct-digital-synthesis-dds/ad5933/products/product.html)  
 2. [Wire library documentation (Arduino)](http://arduino.cc/en/Reference/Wire)  
 3. [Autoimpedance project (Jon Newman)](https://github.com/open-ephys/autoimpedance)  
+4. [Fritzing (used for images)](http://fritzing.org/home/)
  
