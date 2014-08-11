@@ -11,7 +11,7 @@
 **Hardware Setup**  
 Z_Logger was written for use with an Arduino using the pinout of the ATMega328P (Duemilanove, Uno, etc.) and utilizes I2C communications as configured using the standard `<Wire.h>` library, which requires the use of pins A4 (SDA) and A5 (SCL). The AD5933 can be powered entirely utilizing either the 3.3V or 5V supply from the Arduino's onboard regulator. An example of a compatible circuit is shown below.  
 _Note:_ This circuit does not include the optional analog front end (AFE) which is required to measure impedance values below 1 kOhm.  
-_Note:_ The two
+_Note:_ The two 10 kOhm pullup resistors are not required for the I2C bus, but they are recommended to keep the SDA/SCL lines from floating.
 
 ![](https://github.com/WuMRC/drive/blob/master/Z_Logger/AD5933_Breadboard_Circuit_Graphic.PNG)
 
