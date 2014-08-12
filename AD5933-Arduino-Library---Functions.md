@@ -282,7 +282,21 @@ bool AD5933_Class::setByte(int address, int value)
 
 Usage Example
 ```C++
-boolean val = setByte(0x80, ctrRegVal);
-boolean val2 = setByte(0x81, 0x00);
+boolean val = AD5933.setByte(0x80, ctrRegVal);
+boolean val2 = AD5933.setByte(0x81, 0x00);
+```
+<br/>
+  p. **tempUpdate()** <br/>
+Function to update temperature information inside the AD5933 chip without reading temperature information. <br/>
+
+Declaration
+```C++
+bool AD5933_Class::tempUpdate()
+```
+
+Usage Example
+```C++
+boolean val = AD5933.tempUpdate();
+AD5933.tempUpdate();
 ```
 <br/>
