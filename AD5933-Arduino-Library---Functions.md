@@ -288,6 +288,7 @@ boolean val2 = AD5933.setByte(0x81, 0x00);
 <br/>
   p. **tempUpdate()** <br/>
 Function to update temperature information inside the AD5933 chip without reading temperature information. <br/>
+**Note: It is recommended to update the temperature information frequently to measure accurately.** <br/>
 
 Declaration
 ```C++
