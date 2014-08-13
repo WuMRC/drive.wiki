@@ -3,7 +3,8 @@
 <br/>
 
   a. **getTemperature()** <br/>
-This function just returns temperature measurement. It should be done before a frequency sweep. The return type is double.
+This function just returns temperature measurement. The return type is double. <br/>
+**Note: To update temperature information only, try tempUpdate()**<br/>
 
 Declaration
 ```C++
