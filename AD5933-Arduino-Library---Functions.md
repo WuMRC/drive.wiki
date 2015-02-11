@@ -157,10 +157,10 @@ bool AD5933_Class::setVolPGA(byte voltageNum, byte pgaGain)
 
 |Value|Voltage Amplitude|
 |-----|---------------------------|
-|**1**| 2.0 Vpp |
-|**2**| 200 mVpp |
-|**3**| 400 mVpp |
-|**4**| 1.0 mVpp |
+|**0**| 2.0 Vpp |
+|**1**| 200 mVpp |
+|**2**| 400 mVpp |
+|**3**| 1.0 mVpp |
 <br/> **Note1:** They are typical values with 3.3V power supply. See Figure 4-10 in datasheet. 
 <br/> **Note2:** Vpp means 'Volt Peak to Peak'.
 <br/> **Note3:** It print out error and return false if other number is on the input.
