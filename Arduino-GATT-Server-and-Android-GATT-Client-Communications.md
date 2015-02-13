@@ -1,4 +1,4 @@
-TABLE OF CONTENTS
+# TABLE OF CONTENTS
 
 ANDROID GATT SERVER AND ARDUINO GATT CLIENT COMMUNICATIONS	2
 ADVERTISEMENT (CLIENT ONLY)	3
@@ -13,7 +13,7 @@ WRITING TO CHARACTERISTICS (SERVER AND CLIENT)	7
 SERVER	7
 CLIENT	7
  
-Android GATT Server and Arduino GATT Client Communications
+# Android GATT Server and Arduino GATT Client Communications
 
 This document details the interaction between the Android GATT server and Arduino slave / client. It will discuss typical interactions between the two during the interval of a connection, from advertising on the client side, to disconnection on both the client and server sides.
 
@@ -27,11 +27,11 @@ http://www.analog.com/static/imported-files/data_sheets/AD5933.pdf
 
 
  
-Advertisement (Client Only)
+# Advertisement (Client Only)
 
-Client
+## Client
 
-BGLIB callback method:
+### BGLIB callback method:
 
 void my_ble_evt_system_boot(const ble_msg_system_boot_evt_t *msg) {
 …
@@ -55,11 +55,11 @@ The BGLIB boot command sets the advertising parameters for the module, including
 Currently, the connection is unencrypted. This will be updated later.
 
  
-Connections and Disconnections (Server and Client)
+# Connections and Disconnections (Server and Client)
 
-Server
+## Server
 
-Connection:
+### Connection:
 
 On the server side, a connection is initiated when after scanning, the user taps on the client from a provided list. This creates a new intent to start the DeviceControlActivity class, which in turn is bound to by BluetoothLeService.
 
@@ -71,13 +71,13 @@ Once this connection is established, the server loops through all available serv
 
 Once identified, the latter 2 are immediately read to present a summary of the client’s current state. The former is identified to trigger the state of notifications when data acquisition is about to begin.
 
-Disconnection:
+### Disconnection:
 
 A disconnection occurs when the Gatt client is out of range or the user requests it from the app. Once disconnected, the app is able to immediately reconnect if the current activity in the foreground is DeviceControlActivity. If not, the user must go back to the Scan activity, scan and reconnect.
 
-Client
+## Client
 
-BGLIB callback method:
+### BGLIB callback method:
 
 For connection:
 
@@ -93,9 +93,9 @@ my_ble_evt_connection_disconnect(const struct ble_msg_connection_disconnected_ev
 Like in the connection above, the void function provides a msg struct that provides details on the disconnection event. 
 Enabling / Disabling Notifications (Server and Client)
 
-Server
+## Server
 
-Enabling notifications:
+### Enabling notifications:
 
 This occurs when the user taps the “start” button within the app, or triggers the notification switch. 
 
@@ -105,16 +105,16 @@ Disabling notifications:
 
 The same as above, but instead of writing the value for enabling notifications, it writes the value for disabling it.
 
-Client
+## Client
 
-BGLIB callback method:
+### BGLIB callback method:
 
 void my_ble_evt_attributes_status (const struct ble_msg_attributes_status_evt_t *msg) {
 
 Again this callback provides a struct “msg” that provides details on the notification event. The element “flags” of the struct “msg” is the important detail here. If the value for flag is 1, notifications are enabled. If the value is 0, they are disabled. 
 Writing to Characteristics (Server and Client)
 
-Server
+## Server
 
 There are only 2 characteristics the app is able to write to, they are:
 
@@ -130,9 +130,9 @@ The second characteristic has a size of 3 bytes, and carries the following:
 
 In the GUI of the app, the user is able to decide whether he / she wants to utilize frequency sweeps or not. If the user opts out of frequency sweeps, the start frequency will have the user-selected value written to it, while the remaining two will have the value of 0 written to both. This helps the client decide whether to perform the sweeps or not. If the user opts in to frequency sweeps, all 3 bytes will have user-selected values written to them.
 
-Client
+## Client
 
-BGLIB callback method:
+### BGLIB callback method:
 
 void my_ble_evt_attributes_value(const struct ble_msg_attributes_value_evt_t *msg) {…}
 
