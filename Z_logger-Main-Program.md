@@ -45,6 +45,12 @@ Sets the number of impedance measurements to record in calculating the gain fact
 
 
 ---
+
+Circuit diagram without analog front end:
+
+![](http://i.imgur.com/DLuMY0g.png)
+
+
 **References**  
 1. [Official AD5933 Product Documentation (Analog Devices)](http://www.analog.com/en/rfif-components/direct-digital-synthesis-dds/ad5933/products/product.html)  
 2. [Wire library documentation (Arduino)](http://arduino.cc/en/Reference/Wire)  
