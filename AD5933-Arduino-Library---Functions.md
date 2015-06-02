@@ -1,6 +1,7 @@
 ##### **Note: Unless noted otherwise, the bool type function returns true if the operation succeed, returns false if failed.** <br/>
 ##### **Note: Currently, Logging Feature is disabled, and DO NOT USE THIS. (due to the recent bugs)** <br/>
 <br/>
+##### **Note: This documentation is not current, not reflecting recent changes.** <br/>
 
   a. **getTemperature()** <br/>
 This function just returns temperature measurement. The return type is double. <br/>
