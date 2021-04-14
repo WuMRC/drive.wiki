@@ -139,7 +139,7 @@ bool AD5933_Class::setExtClock(bool swt)
 |Value|Description|
 |-----|---------------------------|
 |**true**| Set to use external clock. |
-|**false**| Set yo use internal clock. (16.776Mhz)|
+|**false**| Set to use internal clock. (16.776Mhz)|
 
 Usage Example
 ```C++
